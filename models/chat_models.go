@@ -7,8 +7,7 @@ import (
 type Conversation struct {
 	gorm.Model
 
-	User1ID uint `gorm:"not null;index"`
-	User2ID uint `gorm:"not null;index"`
+	UserList []int `gorm:"serializer:json"`
 }
 
 type Message struct {
@@ -17,9 +16,4 @@ type Message struct {
 	ConversationID uint   `gorm:"not null;index"`
 	SenderID       uint   `gorm:"not null;index"`
 	Content        string `gorm:"type:text;not null"`
-}
-
-type MessagePayload struct {
-	To   string `json:"to"`
-	Text string `json:"text"`
 }

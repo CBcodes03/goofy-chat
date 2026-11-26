@@ -21,7 +21,6 @@ func main() {
 	}
 
 	// 2. Initialize Handler with the DB
-	hub := handlers.NewHub()
 	h := &handlers.Handler{DB: db, Hub: hub}
 
 	r := gin.Default()
